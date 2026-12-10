@@ -1,0 +1,166 @@
+# Editor setup for Pages CMS (https://pagescms.org).
+# This is what Linn sees when she logs in to edit the site.
+media:
+  input: src/uploads
+  output: /uploads
+
+content:
+  - name: zines
+    label: Zines
+    type: collection
+    path: src/zines
+    filename: "{primary}.md"
+    view:
+      fields: [title, number, date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: number, label: Zine number, type: number }
+      - { name: date, label: Date published, type: date, required: true }
+      - { name: cover, label: Cover image, type: image, required: true }
+      - { name: pages, label: Preview pages (in order), type: image, list: true }
+      - { name: details, label: "Details (e.g. 24 pages, riso, 2 colours)", type: string }
+      - { name: price, label: Price in kr, type: number }
+      - { name: buy_link, label: "Buy link (Stripe payment link)", type: string, description: "Paste the payment link from Stripe. Leave empty and the button says 'coming soon'." }
+      - { name: sold_out, label: Sold out, type: boolean }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - { name: body, label: About this zine, type: rich-text }
+
+  - name: essays
+    label: Essays
+    type: collection
+    path: src/essays
+    filename: "{primary}.md"
+    view:
+      fields: [title, date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: reading_time, label: "Reading time (e.g. 8 min read)", type: string }
+      - { name: image, label: Image at the top (optional), type: image }
+      - { name: hidden, label: Hide from the site (draft), type: boolean }
+      - { name: body, label: Essay, type: rich-text }
+
+  - name: art
+    label: Art
+    type: collection
+    path: src/art
+    filename: "{primary}.md"
+    view:
+      fields: [title, date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: image, label: Image, type: image, required: true }
+      - { name: medium, label: "Medium (e.g. Ink & gouache, A3)", type: string }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - { name: body, label: A few words about it, type: rich-text }
+
+  - name: events
+    label: Markets & events
+    type: collection
+    path: src/events
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, kind]
+    fields:
+      - { name: title, label: Name, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: time, label: "Time (e.g. 11:00 to 17:00)", type: string }
+      - { name: place, label: Place, type: string }
+      - name: kind
+        label: What kind of event
+        type: select
+        options:
+          values:
+            - { value: organiser, label: "My market (I organise it)" }
+            - { value: stall, label: "I have a stall" }
+            - { value: workshop, label: Workshop }
+            - { value: talk, label: Talk }
+      - { name: ticket_price, label: "Ticket price in kr (0 = free, no button)", type: number }
+      - { name: ticket_link, label: "Ticket link (Stripe payment link)", type: string }
+      - { name: sold_out, label: Sold out, type: boolean }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - { name: body, label: Description, type: rich-text }
+
+  - name: shop
+    label: Shop
+    type: collection
+    path: src/shop
+    filename: "{primary}.md"
+    view:
+      fields: [title, price, sold_out]
+    fields:
+      - { name: title, label: Product name, type: string, required: true }
+      - { name: date, label: Date added (newest shows first), type: date, required: true }
+      - { name: image, label: Photo, type: image, required: true }
+      - { name: price, label: Price in kr, type: number, required: true }
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [zine, print, sticker, original, other]
+      - { name: buy_link, label: "Buy link (Stripe payment link)", type: string, description: "Paste the payment link from Stripe. Leave empty and the button says 'coming soon'." }
+      - { name: sold_out, label: Sold out, type: boolean }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - { name: body, label: Short description, type: rich-text }
+
+  - name: sketchbook
+    label: Sketchbook
+    type: collection
+    path: src/sketchbook
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [date]
+    fields:
+      - { name: date, label: Date, type: date, required: true }
+      - { name: images, label: "Photos of the pages (one or more)", type: image, list: true, required: true }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - { name: body, label: "A few words (optional)", type: rich-text }
+
+  - name: causes
+    label: Causes
+    type: collection
+    path: src/causes
+    filename: "{primary}.md"
+    view:
+      fields: [name, order]
+    fields:
+      - { name: name, label: Name of the group, type: string, required: true }
+      - { name: order, label: "Position (1 shows first)", type: number }
+      - { name: image, label: Logo or drawing, type: image }
+      - { name: link, label: Their website, type: string }
+      - { name: share, label: "What goes to them (e.g. 10% of every zine sold)", type: string, description: "Optional. Leave empty if you support them in other ways." }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - { name: body, label: Why you support them, type: rich-text }
+
+  - name: settings
+    label: Site text & links
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: name, label: Site name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: headline, label: Big headline on the front page, type: string }
+      - { name: hello, label: Handwritten line under the headline, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - { name: about, label: About text, type: text }
+      - { name: about_image, label: About photo or drawing, type: image }
+      - { name: email, label: Contact email, type: string }
+      - { name: shop_note, label: Shop intro, type: text }
+      - { name: shipping_note, label: Shipping note, type: string }
+      - { name: vipps_number, label: "Vipps number for the shop (optional, numbers only)", type: string, description: "If you get a business Vippsnummer, put it here and every buy button gets an 'or Vipps to #number' line." }
+      - { name: stall_text, label: Stall application text, type: text }
+      - { name: stall_form_link, label: "Stall application form link (e.g. Tally)", type: string }
+      - { name: newsletter_name, label: "Newsletter name (e.g. Linn's Letters)", type: string }
+      - { name: newsletter_text, label: Newsletter text, type: text }
+      - { name: newsletter_link, label: Newsletter sign-up link, type: string }
+      - { name: causes_title, label: Causes page title, type: string }
+      - { name: causes_intro, label: Causes intro text, type: text }
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name, type: string }
+          - { name: link, label: Link, type: string }
+      - { name: sample_notice, label: "Show the 'sample content' note", type: boolean }
