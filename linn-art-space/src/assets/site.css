@@ -1,0 +1,119 @@
+/* Linn's site: red and black pen on white paper, like a photocopied zine.
+   Colours live in the :root block below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1a1a);--ink:light-dark(#141414,#f4f0ef);--soft:light-dark(#5e5858,#bdb5b3);--red:light-dark(#e3121d,#ff3b3b);--black:#141414;--tint:light-dark(#f5f2f1,#262323);--line:light-dark(#e6e1e0,#3a3534)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,.disp{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6.4vw,76px)}
+h2{font-size:clamp(30px,4vw,46px);position:relative;display:inline-block;padding-bottom:14px}
+h2::after{content:"";position:absolute;left:-4px;right:-10px;bottom:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C40 3 80 12 120 6 S180 4 198 9 M10 12 C60 7 130 13 190 8' fill='none' stroke='%23e3121d' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pen{font-family:"Gochi Hand","Comic Sans MS",cursive;font-size:20px;line-height:1.2}
+.hand,.art-frame,.tabs button,.btn,.tag,.kind,.callout,.pages>figure,.notice{border-radius:255px 14px 225px 14px/14px 225px 14px 255px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.narrow{max-width:42em;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:2.5px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:26px;text-decoration:none;margin-right:auto;color:var(--red)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:700;padding:10px;border-radius:8px}
+nav .links a:hover{background:var(--tint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:2.5px solid currentColor;font-weight:700;text-decoration:none;background:transparent;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+.btn.solid{background:var(--black);border-color:var(--black);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.hero{background:var(--red);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:16px}
+.hero .lede{font-size:19px;max-width:34em;margin:0}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.hero .btn{color:#fff}
+.fan{position:relative;height:clamp(280px,40vw,470px);margin-top:12px}
+.fan a{position:absolute;bottom:-40px;width:clamp(170px,24vw,300px);aspect-ratio:300/420;box-shadow:0 18px 0 rgba(20,20,20,.25);transition:transform .35s ease;border:2.5px solid var(--black);background:#fff}
+.fan a img{width:100%;height:100%;object-fit:cover}
+.fan a:nth-child(1){left:6%;transform:rotate(-9deg)}
+.fan a:nth-child(2){left:calc(50% - clamp(85px,12vw,150px));transform:rotate(2deg);z-index:2;bottom:-20px}
+.fan a:nth-child(3){right:6%;transform:rotate(10deg)}
+.fan a:hover{transform:translateY(-14px) rotate(0)}
+.sticker{position:absolute;right:max(5vw,16px);top:28px;background:#fff;color:var(--black);border:2.5px dashed var(--black);border-radius:48% 52% 45% 55%/55% 45% 52% 48%;width:124px;height:124px;display:grid;place-items:center;text-align:center;font:400 20px/1.05 "Gochi Hand",cursive;transform:rotate(12deg);z-index:3;text-decoration:none;padding:8px}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:26px}
+.sechead p{color:var(--soft);max-width:36em;margin:6px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:8px 16px;border:2.5px solid var(--ink);background:transparent;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.art-frame{aspect-ratio:300/420;overflow:hidden;border:2.5px solid var(--ink);background:#fff;transition:transform .2s}
+.art-frame img{width:100%;height:100%;object-fit:cover}
+.card:hover .art-frame{transform:translateY(-4px) rotate(-1deg)}
+.essay-cover{display:flex;flex-direction:column;justify-content:space-between;padding:22px;background:var(--tint)}
+.essay-cover .disp{font-size:26px;color:var(--red)}
+.meta{font-size:14px;color:var(--soft)}
+.kind{display:inline-block;font-family:"Gochi Hand",cursive;font-size:17px;padding:0 12px;border:2px solid var(--black);background:var(--black);color:#fff}
+.kind.zines{background:var(--red);border-color:var(--red)}
+.kind.art{background:#fff;color:var(--black)}
+.events{background:var(--black);color:#fff}
+.events .sechead p,.ev p{color:#d9d4d4}
+.ev{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:6px 26px;align-items:start;padding:22px 0;border-top:2px dashed rgba(255,255,255,.35)}
+.ev .date{font-family:"Dela Gothic One",sans-serif;font-size:clamp(34px,5vw,56px);line-height:.95;white-space:nowrap}
+.ev .date small{display:block;font-size:16px;margin-top:6px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+.ev h3{font-size:24px;margin-bottom:6px}
+.ev p{margin:0 0 8px}
+.ev .side{display:flex;flex-direction:column;align-items:end;gap:10px}
+.tag{font-family:"Gochi Hand",cursive;font-size:18px;background:#fff;color:var(--black);padding:2px 12px;white-space:nowrap}
+.tag.organiser{background:var(--red);color:#fff}
+.ev.past{opacity:.55}
+.ev .btn{color:#fff;min-height:42px;padding:6px 16px}
+.callout{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:2.5px dashed rgba(255,255,255,.5);padding:20px 22px}
+.callout .btn{color:#fff}
+.prod .art-frame{aspect-ratio:1;display:grid;place-items:center;background:var(--tint)}
+.prod .art-frame img{width:80%;height:80%;object-fit:contain}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-weight:700;white-space:nowrap}
+.soldout{opacity:.55}
+.follow{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.about{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+footer{background:var(--black);color:#fff;border-top:6px solid var(--red)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer small{color:#c4bcbb}
+.notice{font-size:14px;padding:8px 14px;border:2px dashed var(--soft);color:var(--soft);display:inline-block;margin-top:14px}
+.pages{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin:0}
+.pages>figure{flex:0 0 min(340px,78%);scroll-snap-align:center;aspect-ratio:300/420;border:2.5px solid var(--ink);overflow:hidden;background:#fff;margin:0}
+.pages img{width:100%;height:100%;object-fit:cover}
+.pnav{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.prose{font-size:18px}
+.prose h2{font-size:28px;margin-top:1em}
+.prose img{margin:1em 0;border:2.5px solid var(--ink)}
+.back{display:inline-block;margin-bottom:18px;font-weight:700}
+@media(max-width:700px){.two,.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:180px}.ev{grid-template-columns:minmax(0,1fr)}.ev .side{align-items:start;flex-direction:row}.sticker{width:96px;height:96px;font-size:15px;top:auto;bottom:24px;right:14px}.fan a:nth-child(1){left:-4%}.fan a:nth-child(3){right:-4%}nav .links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Sketchbook */
+.sketch-band{background:var(--tint)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.sk{position:relative;display:block;background:#fff;padding:10px 10px 6px;border:1.5px solid var(--line);box-shadow:0 6px 0 rgba(20,20,20,.08);text-decoration:none;margin:0;color:var(--black)}
+.strip .sk:nth-child(odd){transform:rotate(-2deg)}.strip .sk:nth-child(even){transform:rotate(1.5deg)}
+.strip .sk:hover{transform:rotate(0) translateY(-4px)}
+.sk img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sk .pen{display:block;font-size:18px;margin-top:4px}
+.tape{position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--red) 30%,transparent)}
+.feed{display:grid;gap:44px;margin-top:30px;max-width:900px}
+.entry{border-top:2.5px dashed var(--line);padding-top:24px}
+.entry .when{color:var(--red);font-size:22px;margin:0 0 12px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-bottom:14px}
+/* Causes */
+.causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.cause{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;border:2.5px solid var(--ink);padding:18px;background:var(--bg)}
+.cause img{width:72px;height:72px;object-fit:contain;border-radius:50%;background:#fff}
+.cause h3 a{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.cause .share{color:var(--red);font-size:19px;margin:6px 0}
+.causes.full .cause{grid-template-columns:110px minmax(0,1fr)}.causes.full .cause img{width:110px;height:110px}
+@media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vipps{font-size:17px;color:var(--red);margin:6px 0 0;width:100%}
+.events .vipps{color:#fff}

@@ -1,0 +1,5 @@
+{# Buy button. Needs: buyLink, buyPrice, buySold, buyLabel #}
+{% if buySold %}<span class="btn" aria-disabled="true">Sold out</span>
+{% elif buyLink %}<a class="btn red" href="{{ buyLink }}">{{ buyLabel or "Buy" }} · {{ buyPrice }} kr</a>
+{% else %}<span class="btn" aria-disabled="true" title="Add a payment link to switch this on">{{ buyPrice }} kr · coming soon</span>{% endif %}
+{% if site.vipps_number and not buySold %}<p class="pen vipps">or Vipps {{ buyPrice }} kr to #{{ site.vipps_number }}{% if buyLabel != "Ticket" %} and write what you bought{% endif %}</p>{% endif %}

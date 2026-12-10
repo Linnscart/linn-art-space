@@ -1,0 +1,1 @@
+{"layout":"art.njk","permalink":"/art/{{ page.fileSlug }}/","kind":"art"}

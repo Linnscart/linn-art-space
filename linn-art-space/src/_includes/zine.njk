@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+<section class="band"><div class="wrap">
+  <a class="back" href="/#work">← All work</a>
+  <div class="sechead"><div><span class="kind zines">Zine no. {{ number }}</span><h1 style="margin-top:10px">{{ title }}</h1><p class="meta">{{ details }} · {{ date | monthYear }}</p></div>
+  <div>{% set buyLink = buy_link %}{% set buyPrice = price %}{% set buySold = sold_out %}{% set buyLabel = "Buy this zine" %}{% include "buy.njk" %}</div></div>
+  <div class="pages" id="pages">
+    <figure><img src="{{ cover }}" alt="Cover of {{ title }}"></figure>
+    {% for p in pages %}<figure><img src="{{ p }}" alt="{{ title }}, page {{ loop.index }}" loading="lazy"></figure>{% endfor %}
+  </div>
+  <div class="pnav"><button class="btn" data-pages="-1">← Previous</button><button class="btn" data-pages="1">Next →</button></div>
+  <div class="narrow prose" style="margin-top:28px">{{ content | safe }}</div>
+</div></section>

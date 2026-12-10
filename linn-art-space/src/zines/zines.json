@@ -1,0 +1,1 @@
+{"layout":"zine.njk","permalink":"/zines/{{ page.fileSlug }}/","kind":"zines"}

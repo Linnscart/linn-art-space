@@ -1,0 +1,31 @@
+{
+  "name": "Linn",
+  "tagline": "Zines, essays, drawings & markets",
+  "headline": "Linn draws, writes, and gets people in a room together.",
+  "hello": "~ hello, this is where all my stuff lives ~",
+  "intro": "Zines, essays, drawings and the markets I run. Read the newest work, find the next market, and take a piece home.",
+  "about": "Linn makes small books with big eyes in them. She writes essays about making things and the people who make them, draws comics in a style borrowed lovingly from the manga she grew up on, and organises markets where other makers can sell their work.",
+  "about_image": "/uploads/samples/about.svg",
+  "email": "hello@example.com",
+  "shop_note": "Zines, prints and stickers, packed by hand. Prices in NOK. Pay by card, Apple Pay or Google Pay.",
+  "shipping_note": "Shipping inside Norway is added at checkout.",
+  "vipps_number": "",
+  "stall_form_link": "",
+  "stall_text": "Makers, illustrators and small presses can apply for a stall at the next market.",
+  "newsletter_link": "",
+  "newsletter_name": "Linn's Letters",
+  "newsletter_text": "About once a month: a new essay, what's on the drawing desk, and first dibs on market stalls and new zines.",
+  "socials": [
+    {
+      "label": "Instagram",
+      "link": "https://instagram.com/"
+    },
+    {
+      "label": "TikTok",
+      "link": "https://tiktok.com/"
+    }
+  ],
+  "sample_notice": true,
+  "causes_intro": "Making things is better when it gives something back. These are the groups I support with my time, my drawings and part of what I sell.",
+  "causes_title": "Causes I care about"
+}

@@ -1,0 +1,12 @@
+---
+layout: base.njk
+---
+<article class="band"><div class="narrow">
+  <a class="back" href="/#work">← All work</a>
+  <div><span class="kind">Essay</span></div>
+  <h1 style="margin-top:12px;font-size:clamp(32px,5vw,52px)">{{ title }}</h1>
+  <p class="meta" style="margin-top:10px">{{ date | monthYear }}{% if reading_time %} · {{ reading_time }}{% endif %}</p>
+  {% if image %}<img src="{{ image }}" alt="" style="margin:20px 0;border:2.5px solid var(--ink)">{% endif %}
+  <div class="prose">{{ content | safe }}</div>
+  <p class="pen" style="margin-top:30px;color:var(--red)">~ thanks for reading ~</p>
+</div></article>

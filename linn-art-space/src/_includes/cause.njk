@@ -1,0 +1,8 @@
+<div class="cause hand">
+  {% if c.data.image %}<img src="{{ c.data.image }}" alt="" loading="lazy">{% endif %}
+  <div>
+    <h3>{% if c.data.link %}<a href="{{ c.data.link }}">{{ c.data.name }}</a>{% else %}{{ c.data.name }}{% endif %}</h3>
+    {% if c.data.share %}<p class="pen share">♥ {{ c.data.share }}</p>{% endif %}
+    {% if full %}<div class="prose">{{ c.content | safe }}</div>{% else %}<p class="meta">{{ c.rawInput | excerpt(120) }}</p>{% endif %}
+  </div>
+</div>

@@ -1,0 +1,108 @@
+---
+layout: base.njk
+---
+{% set fanZines = collections.zines | limit(3) %}
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1>{{ site.headline }}</h1>
+    {% if site.hello %}<p class="pen" style="font-size:24px;color:var(--black);margin:0">{{ site.hello }}</p>{% endif %}
+    <p class="lede">{{ site.intro }}</p>
+    <div class="ctas"><a class="btn solid" href="#work">See the work</a><a class="btn" href="#shop">Visit the shop</a></div>
+    {% if site.sample_notice %}<p class="notice" style="color:#fff;border-color:#fff;justify-self:start">Sample content: zines, dates and prices here are placeholders until Linn adds her own.</p>{% endif %}
+  </div>
+  <a class="sticker" id="nextSticker" href="#events" hidden></a>
+  <div class="fan">{% for z in fanZines %}<a href="{{ z.url }}" aria-label="{{ z.data.title }}"><img src="{{ z.data.cover }}" alt=""></a>{% endfor %}</div>
+</header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="sechead">
+    <div><h2>Work</h2><p>Everything in one place, newest first. Open a zine to flip through it.</p></div>
+    <div class="tabs" id="tabs"><button data-k="all" aria-pressed="true">All</button><button data-k="zines" aria-pressed="false">Zines</button><button data-k="essays" aria-pressed="false">Essays</button><button data-k="art" aria-pressed="false">Art</button></div>
+  </div>
+  <div class="grid" id="workGrid">
+  {% for w in collections.work %}
+    <a class="card" href="{{ w.url }}" data-k="{{ w.data.kind }}">
+      {% if w.data.kind == "essays" %}
+        <div class="art-frame essay-cover"><div class="disp">{{ w.data.title }}</div><div class="meta">{{ w.rawInput | excerpt(110) }}</div></div>
+      {% else %}
+        <div class="art-frame"><img src="{{ w.data.cover or w.data.image }}" alt="" loading="lazy"></div>
+      {% endif %}
+      <div><span class="kind {{ w.data.kind }}">{{ w.data.kind | kindLabel }}{% if w.data.number %} no. {{ w.data.number }}{% endif %}</span></div>
+      <h3>{{ w.data.title }}</h3>
+      <div class="meta">{{ w.data.details or w.data.medium or w.data.reading_time }} · {{ w.date | monthYear }}</div>
+    </a>
+  {% endfor %}
+  </div>
+</div></section>
+
+{% if collections.sketchbook.length %}
+<section class="band sketch-band" id="sketchbook"><div class="wrap">
+  <div class="sechead"><div><h2>From the sketchbook</h2><p>Work in progress, warm-ups and ideas that didn't make it.</p></div><a class="btn" href="/sketchbook/">See the whole sketchbook</a></div>
+  <div class="strip">
+  {% for s in collections.sketchbook | limit(4) %}
+    <a class="sk" href="/sketchbook/#{{ s.page.fileSlug }}"><span class="tape"></span><img src="{{ s.data.images[0] }}" alt="Sketchbook page" loading="lazy"><span class="pen">{{ s.date | dayMonth }}</span></a>
+  {% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+<section class="band events" id="events"><div class="wrap">
+  <div class="sechead"><div><h2>Markets & events</h2><p>Markets Linn organises, workshops, and places she has a stall.</p></div></div>
+  <div id="evList">
+  {% for e in collections.events %}
+    <div class="ev" data-date="{{ e.date | isoDate }}" data-kind="{{ e.data.kind }}">
+      <div class="date">{{ e.date | dayMonth }}<small>{{ e.date | weekday }}</small></div>
+      <div><h3>{{ e.data.title }}</h3>{{ e.content | safe }}<p class="meta" style="color:#d9d4d4">{{ e.data.time }}{% if e.data.place %} · {{ e.data.place }}{% endif %}</p></div>
+      <div class="side">
+        <span class="tag {{ e.data.kind }}">{{ {"organiser":"Linn's market","stall":"Linn has a stall","workshop":"Workshop","talk":"Talk"}[e.data.kind] or e.data.kind }}</span>
+        {% if e.data.ticket_price > 0 %}{% set buyLink = e.data.ticket_link %}{% set buyPrice = e.data.ticket_price %}{% set buySold = e.data.sold_out %}{% set buyLabel = "Ticket" %}<span class="upcoming-only">{% include "buy.njk" %}</span>{% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+  <div class="callout"><div><h3>Want a stall at the next market?</h3><p style="margin:4px 0 0">{{ site.stall_text }}</p></div>
+  {% if site.stall_form_link %}<a class="btn" href="{{ site.stall_form_link }}">Apply for a stall</a>{% else %}<span class="btn" aria-disabled="true">Applications open soon</span>{% endif %}</div>
+</div></section>
+
+<section class="band" id="shop"><div class="wrap">
+  <div class="sechead"><div><h2>Shop</h2><p>{{ site.shop_note }} {{ site.shipping_note }}</p>{% if collections.causes.length %}<p class="pen" style="color:var(--red);margin-top:10px">♥ part of what you buy goes to <a href="/causes/">causes I care about</a></p>{% endif %}</div></div>
+  <div class="grid">
+  {% for p in collections.shop %}
+    <div class="card prod{% if p.data.sold_out %} soldout{% endif %}">
+      <div class="art-frame"><img src="{{ p.data.image }}" alt="{{ p.data.title }}" loading="lazy"></div>
+      <h3>{{ p.data.title }}</h3>
+      <div class="meta">{{ p.rawInput | excerpt(90) }}</div>
+      <div class="row">{% set buyLink = p.data.buy_link %}{% set buyPrice = p.data.price %}{% set buySold = p.data.sold_out %}{% set buyLabel = "Buy" %}{% include "buy.njk" %}</div>
+    </div>
+  {% endfor %}
+  </div>
+</div></section>
+
+{% if collections.causes.length %}
+<section class="band causes-band" id="causes"><div class="wrap">
+  <div class="sechead"><div><h2>{{ site.causes_title }}</h2><p>{{ site.causes_intro }}</p></div><a class="btn" href="/causes/">Read more</a></div>
+  <div class="causes">{% for c in collections.causes %}{% include "cause.njk" %}{% endfor %}</div>
+</div></section>
+{% endif %}
+
+<section class="band follow" id="follow"><div class="wrap two">
+  <div>
+    <h2>{{ site.newsletter_name or "Get the letter" }}</h2>
+    <p style="margin-top:12px">{{ site.newsletter_text }}</p>
+    <p class="pen" style="font-size:22px;color:var(--red)">~ written by hand, sent by email ~</p>
+    {% if site.newsletter_link %}<a class="btn solid" href="{{ site.newsletter_link }}">Sign up</a>{% else %}<span class="btn" aria-disabled="true">Sign-up opens soon</span>{% endif %}
+  </div>
+  <div>
+    <p class="pen" style="font-size:24px;color:var(--red)">or follow along here ↓</p>
+    <div class="socials">{% for s in site.socials %}<a class="btn" href="{{ s.link }}">{{ s.label }}</a>{% endfor %}</div>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  {% if site.about_image %}<img src="{{ site.about_image }}" alt="{{ site.name }}">{% endif %}
+  <div>
+    <h2>About {{ site.name }}</h2>
+    <p style="margin-top:12px;max-width:40em">{{ site.about }}</p>
+    <p>Say hi at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</div></section>

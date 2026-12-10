@@ -1,0 +1,13 @@
+{
+  "name": "linn-site",
+  "private": true,
+  "type": "module",
+  "description": "Linn's creative home: zines, essays, art, markets and shop",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

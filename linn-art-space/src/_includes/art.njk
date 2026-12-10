@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+<section class="band"><div class="wrap two">
+  <div class="art-frame" style="aspect-ratio:auto"><img src="{{ image }}" alt="{{ title }}"></div>
+  <div>
+    <a class="back" href="/#work">← All work</a>
+    <div><span class="kind art">Art</span></div>
+    <h1 style="margin-top:12px;font-size:clamp(32px,5vw,52px)">{{ title }}</h1>
+    <p class="meta" style="margin-top:10px">{{ medium }} · {{ date | monthYear }}</p>
+    <div class="prose">{{ content | safe }}</div>
+  </div>
+</div></section>
