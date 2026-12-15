@@ -1,14 +1,15 @@
 # Editor setup for Pages CMS (https://pagescms.org).
+# The site lives in the linn-art-space folder of this repo.
 # This is what Linn sees when she logs in to edit the site.
 media:
-  input: src/uploads
+  input: linn-art-space/src/uploads
   output: /uploads
 
 content:
   - name: zines
     label: Zines
     type: collection
-    path: src/zines
+    path: linn-art-space/src/zines
     filename: "{primary}.md"
     view:
       fields: [title, number, date]
@@ -28,7 +29,7 @@ content:
   - name: essays
     label: Essays
     type: collection
-    path: src/essays
+    path: linn-art-space/src/essays
     filename: "{primary}.md"
     view:
       fields: [title, date]
@@ -43,7 +44,7 @@ content:
   - name: art
     label: Art
     type: collection
-    path: src/art
+    path: linn-art-space/src/art
     filename: "{primary}.md"
     view:
       fields: [title, date]
@@ -58,7 +59,7 @@ content:
   - name: events
     label: Markets & events
     type: collection
-    path: src/events
+    path: linn-art-space/src/events
     filename: "{primary}.md"
     view:
       fields: [title, date, kind]
@@ -85,7 +86,7 @@ content:
   - name: shop
     label: Shop
     type: collection
-    path: src/shop
+    path: linn-art-space/src/shop
     filename: "{primary}.md"
     view:
       fields: [title, price, sold_out]
@@ -107,7 +108,7 @@ content:
   - name: sketchbook
     label: Sketchbook
     type: collection
-    path: src/sketchbook
+    path: linn-art-space/src/sketchbook
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
       fields: [date]
@@ -120,7 +121,7 @@ content:
   - name: causes
     label: Causes
     type: collection
-    path: src/causes
+    path: linn-art-space/src/causes
     filename: "{primary}.md"
     view:
       fields: [name, order]
@@ -136,7 +137,7 @@ content:
   - name: settings
     label: Site text & links
     type: file
-    path: src/_data/site.json
+    path: linn-art-space/src/_data/site.json
     fields:
       - { name: name, label: Site name, type: string }
       - { name: tagline, label: Tagline, type: string }
