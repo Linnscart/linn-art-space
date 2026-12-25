@@ -1,16 +1,15 @@
 ---
-title: Paper Moon Club
-number: 5
-date: 2026-05-03
-cover: /uploads/samples/paper-moon-club-cover.svg
+title: Norwegian Art History in the Time of Corona
+number: 2
+date: 2020-10-01
+cover: /uploads/Norwegian Art History cover.png
 pages:
-  - /uploads/samples/paper-moon-club-page-1.svg
-  - /uploads/samples/paper-moon-club-page-2.svg
-  - /uploads/samples/paper-moon-club-page-3.svg
-  - /uploads/samples/paper-moon-club-page-4.svg
-details: 32 pages, 3 colours
-price: 120
-buy_link: ""
+  - /uploads/Screenshot 2020-11-30 at 13.22.59.png
+  - /uploads/Screenshot 2020-11-30 at 13.23.15.png
+  - /uploads/Screenshot 2020-11-30 at 13.23.31.png
+  - /uploads/Screenshot 2020-11-30 at 13.23.42.png
+price: 100
 sold_out: true
+hidden: false
 ---
-Four friends start a club that meets only when the moon is out. Linn's longest zine so far.
+As that old saying goes: if you can’t go to the museums, bring the museums to you. That’s a saying right? Maybe not. But here is: *Norwegian Art History in the Time of Corona*, zine number 2!
