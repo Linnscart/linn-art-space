@@ -1,16 +1,15 @@
 ---
-title: Night Bus
-number: 7
-date: 2026-11-20
-cover: /uploads/samples/night-bus-cover.svg
+title: RAW
+number: 1
+date: 2020-03-01
+cover: /uploads/Screenshot 2020-12-16 at 02.48.53.png
 pages:
-  - /uploads/samples/night-bus-page-1.svg
-  - /uploads/samples/night-bus-page-2.svg
-  - /uploads/samples/night-bus-page-3.svg
-  - /uploads/samples/night-bus-page-4.svg
-details: 24 pages, riso, 2 colours
+  - /uploads/IMG_5468.JPG
+  - /uploads/IMG_6763.jpg
+  - /uploads/IMG_5466.JPG
+  - /uploads/IMG_5467.JPG
 price: 120
-buy_link: ""
 sold_out: false
+hidden: false
 ---
-A girl, a last bus home and a driver who knows a little too much about everyone on board. A short, quiet ghost story drawn over one long winter.
+RAW is a collection of anecdotes, conversations and feelings shared. It's about the matters of the heart, quite literally. You can either keep it as a whole or cut parts of it to share.
