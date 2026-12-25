@@ -1,10 +1,10 @@
 ---
-title: "Winter Zine & Print Market"
-date: 2026-12-14
-time: "11:00 to 17:00"
-place: "Sample venue"
+title: The Second Pub-Up Art Market
+date: 2027-03-07
+time: 13:00 to 18:00
+place: The Dubliner Folk Pub
 kind: organiser
-ticket_link: ""
-ticket_price: 0
+sold_out: false
+hidden: false
 ---
-40 makers, warm drinks, and a free sticker for the first 100 visitors.
+On March 7th, two weeks before the pub's St. Patrick's day party, we will be organizing the second pub-up art market!
