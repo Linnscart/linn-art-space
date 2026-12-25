@@ -1,10 +1,9 @@
 ---
-title: "Night Bus (zine no. 7)"
+title: Art History in the Time of Corona
 date: 2026-11-20
-image: /uploads/samples/night-bus-cover.svg
-price: 120
+image: /uploads/Norwegian Art History cover-1.png
+price: 100
 category: zine
-buy_link: ""
 sold_out: false
+hidden: false
 ---
-24 pages, riso printed, stapled by hand.
