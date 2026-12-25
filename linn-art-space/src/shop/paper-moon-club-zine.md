@@ -1,10 +1,10 @@
 ---
-title: "Paper Moon Club (zine no. 5)"
+title: "Groovin Stickers (pack of 4) "
 date: 2026-05-03
-image: /uploads/samples/paper-moon-club-cover.svg
-price: 120
-category: zine
-buy_link: ""
+image: /uploads/Stickers.jpeg
+price: 150
+category: sticker
 sold_out: true
+hidden: false
 ---
 Sold out. Join the letter to hear about a reprint.
