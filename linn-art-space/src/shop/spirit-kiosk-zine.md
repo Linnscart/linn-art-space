@@ -1,10 +1,10 @@
 ---
-title: "Spirit Kiosk (zine no. 6)"
+title: To Grieve What Never Existed
 date: 2026-09-12
-image: /uploads/samples/spirit-kiosk-cover.svg
-price: 120
+image: /uploads/Grief front page-1.jpg
+price: 50
 category: zine
-buy_link: ""
 sold_out: false
+hidden: false
 ---
 20 pages in red and black.
