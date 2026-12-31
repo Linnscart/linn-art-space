@@ -21,7 +21,7 @@ content:
       - { name: pages, label: Preview pages (in order), type: image, list: true }
       - { name: details, label: "Details (e.g. 24 pages, riso, 2 colours)", type: string }
       - { name: price, label: Price in kr, type: number }
-      - { name: buy_link, label: "Buy link (Stripe payment link)", type: string, description: "Paste the payment link from Stripe. Leave empty and the button says 'coming soon'." }
+      - { name: buy_link, label: "Buy link (only if it is not in the Shop)", type: string, description: "If the zine is in the Shop under the same name, its page links there by itself." }
       - { name: sold_out, label: Sold out, type: boolean }
       - { name: hidden, label: Hide from the site, type: boolean }
       - { name: body, label: About this zine, type: rich-text }
@@ -56,6 +56,25 @@ content:
       - { name: hidden, label: Hide from the site, type: boolean }
       - { name: body, label: A few words about it, type: rich-text }
 
+  - name: calls
+    label: Call for artists
+    type: collection
+    path: linn-art-space/src/calls
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, deadline, closed]
+    fields:
+      - { name: title, label: "Title (e.g. Stalls at the Second Pub-Up Art Market)", type: string, required: true }
+      - { name: poster, label: Call for artists poster, type: image }
+      - { name: deadline, label: Apply by, type: date, description: "Applications close by themselves after this day." }
+      - { name: market_date, label: Date of the market, type: date, description: "The call disappears from the site after this day." }
+      - { name: place, label: Place, type: string }
+      - { name: stall_price, label: "What a stall costs (e.g. 200 kr, or Free)", type: string }
+      - { name: apply_link, label: "Link to the application form (e.g. Tally or Google Forms)", type: string, description: "Leave empty and the button opens an email to you." }
+      - { name: closed, label: Close applications now, type: boolean }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - { name: body, label: "Who it's for and how to apply", type: rich-text }
+
   - name: events
     label: Markets & events
     type: collection
@@ -77,6 +96,12 @@ content:
             - { value: stall, label: "I have a stall" }
             - { value: workshop, label: Workshop }
             - { value: talk, label: Talk }
+      - { name: poster, label: Event poster, type: image }
+      - name: photos
+        label: Photos from the day (add them after the event)
+        type: image
+        options:
+          multiple: true
       - { name: ticket_price, label: "Ticket price in kr (0 = free, no button)", type: number }
       - { name: ticket_link, label: "Ticket link (Stripe payment link)", type: string }
       - { name: sold_out, label: Sold out, type: boolean }
@@ -100,8 +125,11 @@ content:
         type: select
         options:
           values: [zine, print, sticker, original, other]
-      - { name: buy_link, label: "Buy link (Stripe payment link)", type: string, description: "Paste the payment link from Stripe. Leave empty and the button says 'coming soon'." }
-      - { name: sold_out, label: Sold out, type: boolean }
+      - { name: extra_postage, label: "Extra postage in kr (only for big or heavy things)", type: number, description: "Added on top of the normal postage." }
+      - { name: pdf_price, label: "PDF price in kr (only if you sell a PDF version)", type: number }
+      - { name: pdf_link, label: "PDF shop link (e.g. Payhip)", type: string, description: "Buyers get the file automatically. Leave empty and PDF orders come to you, and you email the file. Never upload the PDF itself here, because anyone could download it." }
+      - { name: buy_link, label: "Card payment link from Stripe (optional)", type: string }
+      - { name: sold_out, label: "Sold out (the paper version)", type: boolean }
       - { name: hidden, label: Hide from the site, type: boolean }
       - { name: body, label: Short description, type: rich-text }
 
@@ -134,6 +162,40 @@ content:
       - { name: hidden, label: Hide from the site, type: boolean }
       - { name: body, label: Why you support them, type: rich-text }
 
+  - name: shopsettings
+    label: Payment & postage
+    type: file
+    path: linn-art-space/src/_data/shopsettings.json
+    fields:
+      - { name: paypal_link, label: "Your PayPal.Me link (e.g. paypal.me/yourname)", type: string }
+      - name: postage
+        label: Where you post to, and what it costs
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Place, type: string, required: true }
+          - { name: price, label: Postage in kr, type: number, description: "Leave empty and you email the buyer the postage yourself." }
+          - { name: vipps, label: People here can pay with Vipps, type: boolean }
+      - { name: order_form_key, label: "Order form key (from web3forms.com)", type: string, description: "With this, orders arrive in your inbox by themselves. Without it, the buyer has to press send on an email." }
+
+  - name: sections
+    label: Show or hide sections
+    type: file
+    path: linn-art-space/src/_data/sections.json
+    fields:
+      - { name: sketchbook, label: Show the sketchbook, type: boolean }
+      - { name: causes, label: Show the causes, type: boolean }
+      - { name: letters, label: "Show the newsletter (Linn's Letters)", type: boolean }
+      - { name: zine_maker, label: "Show Make your own zine", type: boolean }
+      - { name: maker_title, label: "Make your own zine: heading", type: string }
+      - { name: maker_text, label: "Make your own zine: text", type: text }
+      - name: maker_scraps
+        label: "Make your own zine: extra scraps"
+        description: "Add pictures of your drawings here. Photos get torn edges by themselves. Cut-outs saved as PNG with a see-through background stay as they are."
+        type: image
+        options:
+          multiple: true
+
   - name: settings
     label: Site text & links
     type: file
@@ -142,14 +204,13 @@ content:
       - { name: name, label: Site name, type: string }
       - { name: tagline, label: Tagline, type: string }
       - { name: headline, label: Big headline on the front page, type: string }
-      - { name: hello, label: Handwritten line under the headline, type: string }
       - { name: intro, label: Intro text, type: text }
       - { name: about, label: About text, type: text }
-      - { name: about_image, label: About photo or drawing, type: image }
+      - { name: about_image, label: "About photo or drawing (optional)", type: image, description: "Leave empty and the text runs over both pages." }
       - { name: email, label: Contact email, type: string }
       - { name: shop_note, label: Shop intro, type: text }
       - { name: shipping_note, label: Shipping note, type: string }
-      - { name: vipps_number, label: "Vipps number for the shop (optional, numbers only)", type: string, description: "If you get a business Vippsnummer, put it here and every buy button gets an 'or Vipps to #number' line." }
+      - { name: vipps_number, label: "Vipps number for the shop (optional, numbers only)", type: string, description: "If you get a business Vippsnummer, put it here and buyers in Norway can pay with it." }
       - { name: stall_text, label: Stall application text, type: text }
       - { name: stall_form_link, label: "Stall application form link (e.g. Tally)", type: string }
       - { name: newsletter_name, label: "Newsletter name (e.g. Linn's Letters)", type: string }
