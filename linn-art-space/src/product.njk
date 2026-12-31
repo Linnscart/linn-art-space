@@ -1,0 +1,61 @@
+---
+layout: base.njk
+pagination:
+  data: collections.shop
+  size: 1
+  alias: product
+permalink: "/shop/{{ product | shopSlug(collections.shop) }}/"
+eleventyComputed:
+  title: "{{ product.data.title }}"
+---
+{% set p = product.data %}
+{% set canPrint = not p.sold_out %}
+{% set pdfInForm = p.pdf_price and not p.pdf_link %}
+<section class="band"><div class="wrap">
+  <a class="back" href="/#shop">← Back to the shop</a>
+  <div class="two">
+    <div class="art-frame product-pic"><img src="{{ p.image }}" alt="{{ p.title }}"></div>
+    <div>
+      <h1 class="product-title">{{ p.title }}</h1>
+      <p class="product-price">{% if canPrint %}{{ p.price }} kr{% else %}Sold out{% endif %}{% if p.pdf_price %} <span class="meta">· PDF {{ p.pdf_price }} kr</span>{% endif %}</p>
+      <div class="prose">{{ product.content | safe }}</div>
+
+      {% if p.pdf_link %}<p><a class="btn" href="{{ p.pdf_link }}">Buy the PDF{% if p.pdf_price %} · {{ p.pdf_price }} kr{% endif %}</a></p><p class="meta">The PDF is ready to download as soon as you have paid.</p>{% endif %}
+
+      {% if canPrint or pdfInForm %}
+      <form class="order hand" data-title="{{ p.title }}" data-price="{{ p.price }}" data-pdf-price="{{ p.pdf_price }}" data-extra="{{ p.extra_postage or 0 }}" data-vipps="{{ site.vipps_number }}" data-paypal="{{ shopsettings.paypal_link | paypalName }}" data-key="{{ shopsettings.order_form_key }}" data-email="{{ site.email }}">
+        <h2>Order it</h2>
+        {% if canPrint and pdfInForm %}
+        <fieldset class="formats"><legend>Which version?</legend>
+          <label><input type="radio" name="format" value="print" checked> On paper, by post · {{ p.price }} kr</label>
+          <label><input type="radio" name="format" value="pdf"> PDF, by email · {{ p.pdf_price }} kr</label>
+        </fieldset>
+        {% elif pdfInForm %}<input type="hidden" name="format" value="pdf"><p>The paper version is sold out, but you can still get the PDF by email.</p>
+        {% else %}<input type="hidden" name="format" value="print">{% endif %}
+        <div class="fields">
+          <label class="post-only">Send it to
+            <select name="zone" required><option value="">Choose where…</option>{% for z in shopsettings.postage %}<option value="{{ z.label }}" data-postage="{{ z.price }}" data-vipps="{{ "1" if z.vipps }}">{{ z.label }}{% if z.price or z.price === 0 %} · {{ z.price + (p.extra_postage or 0) }} kr postage{% endif %}</option>{% endfor %}</select></label>
+          <label class="post-only">How many<input name="qty" type="number" min="1" max="20" value="1" required></label>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="wide post-only">Street address<input name="street" autocomplete="street-address" required></label>
+          <label class="post-only">Postcode<input name="postcode" autocomplete="postal-code" required></label>
+          <label class="post-only">Town or city<input name="city" autocomplete="address-level2" required></label>
+          <label class="wide post-only country">Country<input name="country" autocomplete="country-name" required></label>
+          <label class="wide">Anything else? (optional)<textarea name="note" rows="2"></textarea></label>
+        </div>
+        <dl class="sum" aria-live="polite">
+          <div><dt data-s="item"></dt><dd data-s="price"></dd></div>
+          <div class="post-only"><dt>Postage</dt><dd data-s="postage"></dd></div>
+          <div class="total"><dt>Total</dt><dd data-s="total"></dd></div>
+        </dl>
+        <button class="btn red" type="submit">Continue to payment</button>
+        <p class="meta">Your details go to {{ site.name }} by email and are only used for this order.</p>
+        <noscript><p>To order without JavaScript, email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p></noscript>
+      </form>
+      <div class="pay hand" hidden tabindex="-1"></div>
+      {% endif %}
+      {% if p.buy_link and canPrint %}<p class="cardpay"><a class="btn" href="{{ p.buy_link }}">Or pay by card</a></p>{% endif %}
+    </div>
+  </div>
+</div></section>

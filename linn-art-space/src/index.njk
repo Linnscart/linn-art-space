@@ -5,7 +5,6 @@ layout: base.njk
 <header class="band hero" id="top">
   <div class="wrap">
     <h1>{{ site.headline }}</h1>
-    {% if site.hello %}<p class="pen" style="font-size:24px;color:var(--black);margin:0">{{ site.hello }}</p>{% endif %}
     <p class="lede">{{ site.intro }}</p>
     <div class="ctas"><a class="btn solid" href="#work">See the work</a><a class="btn" href="#shop">Visit the shop</a></div>
     {% if site.sample_notice %}<p class="notice" style="color:#fff;border-color:#fff;justify-self:start">Sample content: zines, dates and prices here are placeholders until Linn adds her own.</p>{% endif %}
@@ -29,13 +28,13 @@ layout: base.njk
       {% endif %}
       <div><span class="kind {{ w.data.kind }}">{{ w.data.kind | kindLabel }}{% if w.data.number %} no. {{ w.data.number }}{% endif %}</span></div>
       <h3>{{ w.data.title }}</h3>
-      <div class="meta">{{ w.data.details or w.data.medium or w.data.reading_time }} · {{ w.date | monthYear }}</div>
+      <div class="meta">{% set d = w.data.details or w.data.medium or w.data.reading_time %}{% if d %}{{ d }} · {% endif %}{{ w.date | monthYear }}</div>
     </a>
   {% endfor %}
   </div>
-</div></section>
+</div>{% set desk = "cut" %}{% include "desk.njk" %}</section>
 
-{% if collections.sketchbook.length %}
+{% if sections.sketchbook and collections.sketchbook.length %}
 <section class="band sketch-band" id="sketchbook"><div class="wrap">
   <div class="sechead"><div><h2>From the sketchbook</h2><p>Work in progress, warm-ups and ideas that didn't make it.</p></div><a class="btn" href="/sketchbook/">See the whole sketchbook</a></div>
   <div class="strip">
@@ -48,43 +47,57 @@ layout: base.njk
 
 <section class="band events" id="events"><div class="wrap">
   <div class="sechead"><div><h2>Markets & events</h2><p>Markets Linn organises, workshops, and places she has a stall.</p></div></div>
-  <div id="evList">
-  {% for e in collections.events %}
-    <div class="ev" data-date="{{ e.date | isoDate }}" data-kind="{{ e.data.kind }}">
-      <div class="date">{{ e.date | dayMonth }}<small>{{ e.date | weekday }}</small></div>
-      <div><h3>{{ e.data.title }}</h3>{{ e.content | safe }}<p class="meta" style="color:#d9d4d4">{{ e.data.time }}{% if e.data.place %} · {{ e.data.place }}{% endif %}</p></div>
-      <div class="side">
-        <span class="tag {{ e.data.kind }}">{{ {"organiser":"Linn's market","stall":"Linn has a stall","workshop":"Workshop","talk":"Talk"}[e.data.kind] or e.data.kind }}</span>
-        {% if e.data.ticket_price > 0 %}{% set buyLink = e.data.ticket_link %}{% set buyPrice = e.data.ticket_price %}{% set buySold = e.data.sold_out %}{% set buyLabel = "Ticket" %}<span class="upcoming-only">{% include "buy.njk" %}</span>{% endif %}
-      </div>
-    </div>
-  {% endfor %}
-  </div>
-  <div class="callout"><div><h3>Want a stall at the next market?</h3><p style="margin:4px 0 0">{{ site.stall_text }}</p></div>
+  <div id="evList">{% for e in collections.events %}{% include "event.njk" %}{% endfor %}</div>
+  <div id="evPast" hidden><h3 class="past-title">Past markets & events</h3></div>
+  <div class="callout" id="stallCallout"{% if collections.calls.length %} hidden{% endif %}><div><h3>Want a stall at the next market?</h3><p style="margin:4px 0 0">{{ site.stall_text }}</p></div>
   {% if site.stall_form_link %}<a class="btn" href="{{ site.stall_form_link }}">Apply for a stall</a>{% else %}<span class="btn" aria-disabled="true">Applications open soon</span>{% endif %}</div>
+</div>{% set desk = "sew" %}{% include "desk.njk" %}</section>
+
+{% if collections.calls.length %}
+<section class="band calls" id="calls"><div class="wrap">
+  <div class="sechead"><div><h2>Call for artists</h2><p>Want a stall at one of my markets? Here's what's open.</p></div></div>
+  {% for c in collections.calls %}
+  <article class="call{% if not c.data.poster %} no-poster{% endif %}" data-deadline="{% if c.data.deadline %}{{ c.data.deadline | isoDate }}{% endif %}" data-date="{% if c.data.market_date %}{{ c.data.market_date | isoDate }}{% endif %}">
+    {% if c.data.poster %}<a class="poster" href="{{ c.data.poster }}" data-zoom><img src="{{ c.data.poster }}" alt="Call for artists poster: {{ c.data.title }}" loading="lazy"></a>{% endif %}
+    <div>
+      <h3>{{ c.data.title }}</h3>
+      <dl class="facts">
+        {% if c.data.deadline %}<div><dt>Apply by</dt><dd>{{ c.data.deadline | fullDate }}</dd></div>{% endif %}
+        {% if c.data.market_date %}<div><dt>Market day</dt><dd>{{ c.data.market_date | fullDate }}</dd></div>{% endif %}
+        {% if c.data.place %}<div><dt>Where</dt><dd>{{ c.data.place }}</dd></div>{% endif %}
+        {% if c.data.stall_price %}<div><dt>Stall</dt><dd>{{ c.data.stall_price }}</dd></div>{% endif %}
+      </dl>
+      <div class="prose">{{ c.content | safe }}</div>
+      {% set applyLink = c.data.apply_link or site.stall_form_link %}
+      <span class="btn closed" aria-disabled="true"{% if not c.data.closed %} hidden{% endif %}>Applications closed</span>
+      {% if not c.data.closed %}<a class="btn solid apply" href="{% if applyLink %}{{ applyLink }}{% else %}mailto:{{ site.email }}?subject={{ ("Stall application: " + c.data.title) | urlencode }}{% endif %}">Apply for a stall</a>{% if not applyLink %}<p class="meta apply">Or write to {{ site.email }}</p>{% endif %}{% endif %}
+    </div>
+  </article>
+  {% endfor %}
 </div></section>
+{% endif %}
 
 <section class="band" id="shop"><div class="wrap">
-  <div class="sechead"><div><h2>Shop</h2><p>{{ site.shop_note }} {{ site.shipping_note }}</p>{% if collections.causes.length %}<p class="pen" style="color:var(--red);margin-top:10px">♥ part of what you buy goes to <a href="/causes/">causes I care about</a></p>{% endif %}</div></div>
-  <div class="grid">
-  {% for p in collections.shop %}
-    <div class="card prod{% if p.data.sold_out %} soldout{% endif %}">
-      <div class="art-frame"><img src="{{ p.data.image }}" alt="{{ p.data.title }}" loading="lazy"></div>
-      <h3>{{ p.data.title }}</h3>
-      <div class="meta">{{ p.rawInput | excerpt(90) }}</div>
-      <div class="row">{% set buyLink = p.data.buy_link %}{% set buyPrice = p.data.price %}{% set buySold = p.data.sold_out %}{% set buyLabel = "Buy" %}{% include "buy.njk" %}</div>
-    </div>
-  {% endfor %}
+  {% set left = collections.shop | leftPage %}
+  <div class="spread">
+  <div>
+  <div class="sechead"><div><h2>Shop</h2><p>{{ site.shop_note }} {{ site.shipping_note }}</p>{% if sections.causes and collections.causes.length %}<p class="pen" style="color:var(--red);margin-top:10px">♥ part of what you buy goes to <a href="/causes/">causes I care about</a></p>{% endif %}</div></div>
+  {% if left %}<div class="grid">{% for p in collections.shop %}{% if loop.index0 < left %}{% include "prod.njk" %}{% endif %}{% endfor %}</div>{% endif %}
   </div>
-</div></section>
+  <div class="grid">{% for p in collections.shop %}{% if loop.index0 >= left %}{% include "prod.njk" %}{% endif %}{% endfor %}</div>
+  </div>
+</div>{% set desk = "snip" %}{% include "desk.njk" %}</section>
 
-{% if collections.causes.length %}
+{% if sections.causes and collections.causes.length %}
 <section class="band causes-band" id="causes"><div class="wrap">
   <div class="sechead"><div><h2>{{ site.causes_title }}</h2><p>{{ site.causes_intro }}</p></div><a class="btn" href="/causes/">Read more</a></div>
   <div class="causes">{% for c in collections.causes %}{% include "cause.njk" %}{% endfor %}</div>
 </div></section>
 {% endif %}
 
+{% if sections.zine_maker %}{% include "zinemaker.njk" %}{% endif %}
+
+{% if sections.letters %}
 <section class="band follow" id="follow"><div class="wrap two">
   <div>
     <h2>{{ site.newsletter_name or "Get the letter" }}</h2>
@@ -97,12 +110,14 @@ layout: base.njk
     <div class="socials">{% for s in site.socials %}<a class="btn" href="{{ s.link }}">{{ s.label }}</a>{% endfor %}</div>
   </div>
 </div></section>
+{% endif %}
 
-<section class="band" id="about"><div class="wrap about">
-  {% if site.about_image %}<img src="{{ site.about_image }}" alt="{{ site.name }}">{% endif %}
+{% set pic = site.about_image and "/samples/" not in site.about_image %}
+<section class="band" id="about"><div class="wrap about{% if not pic %} no-pic{% endif %}">
+  {% if pic %}<img src="{{ site.about_image }}" alt="{{ site.name }}">{% endif %}
   <div>
     <h2>About {{ site.name }}</h2>
-    <p style="margin-top:12px;max-width:40em">{{ site.about }}</p>
-    <p>Say hi at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    <div class="about-text">{% for p in site.about | paragraphs %}<p>{{ p }}</p>{% endfor %}
+    <p>Say hi at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p></div>
   </div>
 </div></section>

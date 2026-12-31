@@ -1,0 +1,10 @@
+<div class="ev{% if e.data.poster %} has-poster{% endif %}" data-date="{{ e.date | isoDate }}" data-kind="{{ e.data.kind }}">
+  <div class="date">{{ e.date | dayMonth }}<small>{{ e.date | weekday }} · {{ e.date.getUTCFullYear() }}</small></div>
+  {% if e.data.poster %}<a class="poster" href="{{ e.data.poster }}" data-zoom><img src="{{ e.data.poster }}" alt="Poster for {{ e.data.title }}" loading="lazy"></a>{% endif %}
+  <div class="ev-text"><h3>{{ e.data.title }}</h3>{{ e.content | safe }}<p class="meta">{{ e.data.time }}{% if e.data.time and e.data.place %} · {% endif %}{{ e.data.place }}</p></div>
+  <div class="side">
+    <span class="tag {{ e.data.kind }}">{{ {"organiser":"Linn's market","stall":"Linn has a stall","workshop":"Workshop","talk":"Talk"}[e.data.kind] or e.data.kind }}</span>
+    {% if e.data.ticket_price > 0 %}{% set buyLink = e.data.ticket_link %}{% set buyPrice = e.data.ticket_price %}{% set buySold = e.data.sold_out %}{% set buyLabel = "Ticket" %}<span class="upcoming-only">{% include "buy.njk" %}</span>{% endif %}
+  </div>
+  {% if e.data.photos.length %}<div class="photos">{% for ph in e.data.photos %}<a href="{{ ph }}" data-zoom><img src="{{ ph }}" alt="Photo {{ loop.index }} from {{ e.data.title }}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+</div>

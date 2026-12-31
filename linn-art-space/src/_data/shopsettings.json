@@ -1,0 +1,10 @@
+{
+  "paypal_link": "",
+  "order_form_key": "",
+  "postage": [
+    { "label": "Norway", "price": null, "vipps": true },
+    { "label": "Nordic countries", "price": null, "vipps": false },
+    { "label": "Rest of Europe", "price": null, "vipps": false },
+    { "label": "Rest of the world", "price": null, "vipps": false }
+  ]
+}

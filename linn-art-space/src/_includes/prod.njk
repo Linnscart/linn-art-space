@@ -1,0 +1,7 @@
+    <a class="card prod{% if p.data.sold_out and not p.data.pdf_price %} soldout{% endif %}" href="/shop/{{ p | shopSlug(collections.shop) }}/">
+      <div class="art-frame"><img src="{{ p.data.image }}" alt="" loading="lazy"></div>
+      <h3>{{ p.data.title }}</h3>
+      {% if p.rawInput | excerpt(90) %}<div class="meta">{{ p.rawInput | excerpt(90) }}</div>{% endif %}
+      <div class="row"><span class="price">{% if p.data.sold_out %}Sold out{% else %}{{ p.data.price }} kr{% endif %}{% if p.data.pdf_price %}<small class="meta"> · PDF {{ p.data.pdf_price }} kr</small>{% endif %}</span>{% if not p.data.sold_out or p.data.pdf_price %}<span class="btn red">Buy</span>{% endif %}</div>
+    </a>
+  

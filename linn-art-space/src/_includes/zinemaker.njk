@@ -1,0 +1,32 @@
+<section class="band maker" id="make"><div class="wrap">
+  <div class="mk-left">
+    <h2>{{ sections.maker_title or "Make your own zine" }}</h2>
+    <p class="mk-intro">{{ sections.maker_text }}</p>
+    <div class="mk-book">
+      <button class="mk-turn" data-act="prev" aria-label="Page before">‹</button>
+      <div class="mk-page" id="mkPage" role="group" aria-label="Your page"><p class="mk-hint">Tap a scrap, or drag it onto this page</p></div>
+      <button class="mk-turn" data-act="next" aria-label="Next page">›</button>
+    </div>
+    <div class="mk-dots" id="mkDots"></div>
+    <div class="mk-tools" id="mkTools" role="toolbar" aria-label="Change the scrap you picked">
+      <button data-act="left" title="Turn left">↺ <span>Turn</span></button><button data-act="right" title="Turn right">↻ <span>Turn</span></button><button data-act="less" title="Smaller">− <span>Smaller</span></button><button data-act="more" title="Bigger">+ <span>Bigger</span></button><button data-act="flip" title="Flip over">⇋ <span>Flip</span></button><button data-act="up" title="Put on top">↑ <span>On top</span></button><button data-act="down" title="Put underneath">↓ <span>Under</span></button><button data-act="copy" title="Make a copy">⧉ <span>Copy</span></button><button data-act="bin" title="Take away">✕ <span>Remove</span></button>
+    </div>
+  </div>
+  <div class="mk-right">
+    <div class="tabs mk-tabs" role="group" aria-label="Kinds of scraps"><button data-tab="drawings" aria-pressed="true">Drawings</button><button data-tab="words" aria-pressed="false">Words</button><button data-tab="paper" aria-pressed="false">Paper</button></div>
+    <div class="mk-tray" id="mkTray">
+      {% for s in scraps %}<button class="mk-scrap" data-tab="{{ s.tab }}"{% if s.tab != "drawings" %} hidden{% endif %} data-id="{{ s.id }}" title="{{ s.name }}"><img src="/assets/scraps/{{ s.id }}.webp" alt="{{ s.name }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" draggable="false"></button>{% endfor %}
+      {% for u in sections.maker_scraps %}{% if u %}<button class="mk-scrap extra" data-tab="drawings" data-id="{{ u }}" title="Scrap"><img src="{{ u }}" alt="Scrap" loading="lazy" draggable="false"></button>{% endif %}{% endfor %}
+    </div>
+    <form class="mk-write" id="mkWrite"><label for="mkText">Write something</label>
+      <div class="mk-line"><input id="mkText" maxlength="60" autocomplete="off" placeholder="My first zine"><button class="btn red">Add</button></div>
+      <div class="mk-row"><label><input type="radio" name="mkStyle" value="marker" checked> Marker</label><label><input type="radio" name="mkStyle" value="cut"> Cut-out letters</label><label><input type="radio" name="mkStyle" value="type"> Typewriter</label></div></form>
+    <div class="mk-row mk-papers" id="mkPapers" role="group" aria-label="Colour of this page"><span>Page colour</span></div>
+    <div class="mk-row mk-save"><button class="btn solid" data-act="print">Get the zine to print</button><button class="btn" data-act="picture">Save this page as a picture</button><button class="mk-reset" data-act="reset">Start over</button></div>
+    <p class="mk-note" id="mkNote" role="status">Your zine stays in this browser. Nobody else sees it.</p>
+    <details class="mk-fold"><summary>How to fold it</summary>
+      <svg viewBox="0 0 210 104" role="img" aria-label="Order of the pages on the sheet"><g fill="#fffdf7" stroke="currentColor">{% for n in ["5","4","3","2"] %}<rect x="{{ loop.index0 * 52 + 1 }}" y="1" width="52" height="51"/>{% endfor %}{% for n in ["6","7","8","1"] %}<rect x="{{ loop.index0 * 52 + 1 }}" y="52" width="52" height="51"/>{% endfor %}</g><g font-size="17" text-anchor="middle" fill="currentColor">{% for n in ["5","4","3","2"] %}<text transform="translate({{ loop.index0 * 52 + 27 }} 21) rotate(180)">{{ n }}</text>{% endfor %}{% for n in ["6","7","8","1"] %}<text x="{{ loop.index0 * 52 + 27 }}" y="84">{{ n }}</text>{% endfor %}</g><path d="M53 52h104" stroke="#b8451b" stroke-width="3" stroke-dasharray="6 4"/></svg>
+      <ol><li>Print it on one side of an A4 sheet, lying down, as big as the page allows.</li><li>Fold it in half three times, so you get eight little boxes. Then open it again.</li><li>Fold it in half once, short edge to short edge. Cut from the folded edge along the dashed line, to the next fold.</li><li>Open it, and fold it the long way. Push the two ends together until the middle pops out like a plus sign.</li><li>Fold the pages around the front cover. Done!</li></ol></details>
+  </div>
+</div></section>
+<script src="/assets/zinemaker.js" defer></script>
